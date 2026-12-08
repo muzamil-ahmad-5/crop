@@ -1,0 +1,95 @@
+{
+  "total_samples": 99,
+  "features": [
+    "rainfall_mm",
+    "fertilizer_kg",
+    "temperature_c",
+    "nitrogen_n",
+    "phosphorus_p",
+    "potassium_k"
+  ],
+  "target": "yield_q_acre",
+  "feature_labels": {
+    "rainfall_mm": "Rainfall (mm)",
+    "fertilizer_kg": "Fertilizer (kg/acre)",
+    "temperature_c": "Temperature (\u00b0C)",
+    "nitrogen_n": "Nitrogen (N)",
+    "phosphorus_p": "Phosphorus (P)",
+    "potassium_k": "Potassium (K)",
+    "yield_q_acre": "Yield (Quintals/acre)"
+  },
+  "stats": {
+    "rainfall_mm": {
+      "min": 400.0,
+      "max": 1300.0,
+      "mean": 849.8,
+      "median": 1150.0,
+      "std": 400.04,
+      "q25": 450.0,
+      "q75": 1237.5
+    },
+    "fertilizer_kg": {
+      "min": 50.0,
+      "max": 80.0,
+      "mean": 67.81,
+      "median": 70.0,
+      "std": 10.03,
+      "q25": 60.0,
+      "q75": 77.0
+    },
+    "temperature_c": {
+      "min": 24.0,
+      "max": 40.0,
+      "mean": 32.39,
+      "median": 29.0,
+      "std": 5.43,
+      "q25": 28.0,
+      "q75": 38.0
+    },
+    "nitrogen_n": {
+      "min": 59.0,
+      "max": 80.0,
+      "mean": 70.74,
+      "median": 71.0,
+      "std": 6.68,
+      "q25": 65.0,
+      "q75": 77.0
+    },
+    "phosphorus_p": {
+      "min": 18.0,
+      "max": 25.0,
+      "mean": 21.13,
+      "median": 21.0,
+      "std": 1.95,
+      "q25": 19.5,
+      "q75": 23.0
+    },
+    "potassium_k": {
+      "min": 15.0,
+      "max": 22.0,
+      "mean": 18.06,
+      "median": 19.0,
+      "std": 1.82,
+      "q25": 16.0,
+      "q75": 19.0
+    },
+    "yield_q_acre": {
+      "min": 5.5,
+      "max": 12.0,
+      "mean": 9.05,
+      "median": 9.0,
+      "std": 1.97,
+      "q25": 7.0,
+      "q75": 11.0
+    }
+  },
+  "correlations": {
+    "rainfall_mm": 0.8867,
+    "fertilizer_kg": 0.8338,
+    "temperature_c": -0.8924,
+    "nitrogen_n": 0.8791,
+    "phosphorus_p": 0.8001,
+    "potassium_k": 0.856,
+    "yield_q_acre": 1.0
+  }
+}

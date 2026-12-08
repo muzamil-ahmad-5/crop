@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriYield AI — Precision Agricultural Intelligence & Crop Forecasting</title>
+  <meta name="description" content="Next-generation AI crop yield prediction system. Features living plant biome visualization, ensemble ML forecasting, soil telemetry, and precision agronomic recommendations.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Ambient Living Biome Particles Canvas -->
+  <canvas id="biome-canvas"></canvas>
+
+  <!-- Topographic Aerial Contour Background Lines -->
+  <div class="topo-overlay"></div>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Header & Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-icon-wrapper">
+          <div class="brand-icon-halo"></div>
+          <div class="brand-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12A10 10 0 0 1 12 2z"/>
+              <path d="M12 6c-3 3-3 8 0 12"/>
+              <path d="M12 12c3-2 5-1 6 2"/>
+              <path d="M12 15c-3-1-5-3-5-6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title">AgriYield <span class="gradient-text">AI</span></span>
+            <span class="version-tag">v2.4 Pro</span>
+          </div>
+          <span class="brand-subtitle">Precision Cyber-Agronomy & Predictive Biome Engine</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button id="nav-btn-studio" class="nav-tab active" role="tab" aria-selected="true" data-tab="studio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          Prediction Studio
+        </button>
+        <button id="nav-btn-analytics" class="nav-tab" role="tab" aria-selected="false" data-tab="analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Model Intelligence & EDA
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Currency & Unit Switcher -->
+        <div class="config-pill">
+          <select id="currency-select" class="mini-select" title="Display Currency">
+            <option value="USD" selected>$ USD</option>
+            <option value="INR">₹ INR</option>
+            <option value="EUR">€ EUR</option>
+            <option value="GBP">£ GBP</option>
+          </select>
+        </div>
+
+        <div class="header-status">
+          <span class="status-indicator"></span>
+          <span id="model-status-badge" class="status-text">Voting Ensemble (R²: 0.916)</span>
+        </div>
+
+        <a href="/docs" target="_blank" class="api-btn" title="Open FastAPI Interactive Swagger Docs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          API
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== STUDIO TAB VIEW ==================== -->
+    <section id="tab-studio" class="tab-pane active">
+      
+      <!-- Scenario Presets Ribbon -->
+      <div class="presets-section">
+        <div class="presets-header">
+          <div class="presets-badge">
+            <span class="pulsing-leaf">🌱</span>
+            <span>Scenario Simulation Presets</span>
+          </div>
+          <span class="presets-hint">Select a micro-climate to auto-simulate conditions</span>
+        </div>
+        <div id="presets-list" class="presets-grid">
+          <!-- Preset Card 1: Monsoon -->
+          <button class="preset-card active" data-preset="optimal_monsoon">
+            <div class="preset-icon-wrap icon-optimal">
+              <span class="preset-emoji">🌧️</span>
+            </div>
+            <div class="preset-info">
+              <div class="preset-title">Optimal Monsoon & Rich Soil</div>
+              <div class="preset-specs">Rain: 1250mm • Temp: 27°C • NPK: 78:24:20</div>
+            </div>
+            <span class="preset-tag tag-peak">Peak 11.5+ Q</span>
+          </button>
+
+          <!-- Preset Card 2: Standard -->
+          <button class="preset-card" data-preset="average_standard">
+            <div class="preset-icon-wrap icon-std">
+              <span class="preset-emoji">🌾</span>
+            </div>
+            <div class="preset-info">
+              <div class="preset-title">Standard Regional Season</div>
+              <div class="preset-specs">Rain: 850mm • Temp: 32°C • NPK: 70:21:18</div>
+            </div>
+            <span class="preset-tag tag-avg">Avg 9.0 Q</span>
+          </button>
+
+          <!-- Preset Card 3: Drought -->
+          <button class="preset-card" data-preset="drought_heatwave">
+            <div class="preset-icon-wrap icon-dry">
+              <span class="preset-emoji">☀️</span>
+            </div>
+            <div class="preset-info">
+              <div class="preset-title">Severe Drought & Heatwave</div>
+              <div class="preset-specs">Rain: 420mm • Temp: 39°C • NPK: 60:18:15</div>
+            </div>
+            <span class="preset-tag tag-low">Low 6.2 Q</span>
+          </button>
+
+          <!-- Preset Card 4: High Fert -->
+          <button class="preset-card" data-preset="nutrient_boosted">
+            <div class="preset-icon-wrap icon-boost">
+              <span class="preset-emoji">🧪</span>
+            </div>
+            <div class="preset-info">
+              <div class="preset-title">High Nutrient & Fert Boost</div>
+              <div class="preset-specs">Rain: 1150mm • Temp: 29°C • NPK: 79:25:21</div>
+            </div>
+            <span class="preset-tag tag-high">High 11.0 Q</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Two-Column Studio Layout -->
+      <div class="studio-grid">
+        
+        <!-- Left Column: Agricultural Telemetry Controls -->
+        <div class="glass-card controls-card">
+          <div class="card-header">
+            <div>
+              <div class="card-badge">
+                <span class="dot-pulse"></span>
+                <span>Field Telemetry Parameters</span>
+              </div>
+              <h2 class="card-title">Environmental & Soil Inputs</h2>
+              <p class="card-desc">Fine-tune precipitation, ambient temperature, and soil macronutrients.</p>
+            </div>
+            <button id="btn-reset-inputs" class="btn-ghost" title="Reset all inputs to optimal defaults">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Reset
+            </button>
+          </div>
+
+          <form id="yield-form" class="controls-form">
+            <!-- Parameter 1: Rain Fall -->
+            <div class="control-box">
+              <div class="control-header">
+                <label for="input-rainfall" class="control-label">
+                  <span class="control-icon icon-rain">🌧️</span>
+                  <div class="label-text-group">
+                    <span class="label-name">Precipitation / Rain Fall</span>
+                    <span class="label-sub">Annual or seasonal water volume</span>
+                  </div>
+                </label>
+                <div class="stepper-input-group">
+                  <button type="button" class="btn-step" data-target="rainfall" data-step="-50">−</button>
+                  <div class="input-unit-wrap">
+                    <input type="number" id="input-rainfall" class="num-box" min="200" max="2000" step="10" value="1250" required>
+                    <span class="unit-text">mm</span>
+                  </div>
+                  <button type="button" class="btn-step" data-target="rainfall" data-step="50">+</button>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <input type="range" id="slider-rainfall" class="range-slider" min="200" max="2000" step="10" value="1250">
+              </div>
+              <div class="slider-meta-row">
+                <span>Arid (200 mm)</span>
+                <span id="rainfall-status-pill" class="meta-status status-optimal">Generous Rain (+31% Yield Lift)</span>
+                <span>Tropical (2000 mm)</span>
+              </div>
+            </div>
+
+            <!-- Parameter 2: Temperature -->
+            <div class="control-box">
+              <div class="control-header">
+                <label for="input-temperature" class="control-label">
+                  <span class="control-icon icon-temp">🌡️</span>
+                  <div class="label-text-group">
+                    <span class="label-name">Mean Growing Temperature</span>
+                    <span class="label-sub">High heat accelerates water stress</span>
+                  </div>
+                </label>
+                <div class="stepper-input-group">
+                  <button type="button" class="btn-step" data-target="temperature" data-step="-1">−</button>
+                  <div class="input-unit-wrap">
+                    <input type="number" id="input-temperature" class="num-box" min="15" max="50" step="0.5" value="27.0" required>
+                    <span class="unit-text">°C</span>
+                  </div>
+                  <button type="button" class="btn-step" data-target="temperature" data-step="1">+</button>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <input type="range" id="slider-temperature" class="range-slider" min="15" max="50" step="0.5" value="27.0">
+              </div>
+              <div class="slider-meta-row">
+                <span>Cool (15 °C)</span>
+                <span id="temp-status-pill" class="meta-status status-optimal">Optimal Photosynthetic Zone</span>
+                <span>Extreme Heat (50 °C)</span>
+              </div>
+            </div>
+
+            <!-- Parameter 3: Fertilizer Application -->
+            <div class="control-box">
+              <div class="control-header">
+                <label for="input-fertilizer" class="control-label">
+                  <span class="control-icon icon-fert">🌱</span>
+                  <div class="label-text-group">
+                    <span class="label-name">Fertilizer Application Dosage</span>
+                    <span class="label-sub">Nutrient mass applied per acre</span>
+                  </div>
+                </label>
+                <div class="stepper-input-group">
+                  <button type="button" class="btn-step" data-target="fertilizer" data-step="-5">−</button>
+                  <div class="input-unit-wrap">
+                    <input type="number" id="input-fertilizer" class="num-box" min="20" max="150" step="1" value="78" required>
+                    <span class="unit-text">kg/ac</span>
+                  </div>
+                  <button type="button" class="btn-step" data-target="fertilizer" data-step="5">+</button>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <input type="range" id="slider-fertilizer" class="range-slider" min="20" max="150" step="1" value="78">
+              </div>
+              <div class="slider-meta-row">
+                <span>Minimal (20 kg)</span>
+                <span id="fert-status-pill" class="meta-status status-optimal">High Dosage (Mean: 67.8 kg)</span>
+                <span>Heavy (150 kg)</span>
+              </div>
+            </div>
+
+            <!-- N-P-K Soil Horizon Section -->
+            <div class="npk-container">
+              <div class="npk-header-row">
+                <div class="npk-title-group">
+                  <span class="soil-icon">🪴</span>
+                  <span class="npk-heading">Soil Macronutrient Horizon (N-P-K)</span>
+                </div>
+                <div id="npk-ratio-display" class="npk-ratio-badge">N:P:K ~ 3.9 : 1.2 : 1.0</div>
+              </div>
+
+              <div class="npk-cards-grid">
+                <!-- Nitrogen (N) -->
+                <div class="npk-card card-n">
+                  <div class="npk-top">
+                    <span class="nutrient-symbol symbol-n">N</span>
+                    <span class="nutrient-title">Nitrogen</span>
+                    <input type="number" id="input-nitrogen" class="npk-num" min="30" max="120" step="1" value="78" required>
+                  </div>
+                  <input type="range" id="slider-nitrogen" class="range-slider slider-n" min="30" max="120" step="1" value="78">
+                  <div class="npk-desc">Vegetative Biomass</div>
+                </div>
+
+                <!-- Phosphorus (P) -->
+                <div class="npk-card card-p">
+                  <div class="npk-top">
+                    <span class="nutrient-symbol symbol-p">P</span>
+                    <span class="nutrient-title">Phosphorus</span>
+                    <input type="number" id="input-phosphorus" class="npk-num" min="10" max="45" step="0.5" value="24" required>
+                  </div>
+                  <input type="range" id="slider-phosphorus" class="range-slider slider-p" min="10" max="45" step="0.5" value="24">
+                  <div class="npk-desc">Root Depth & Bloom</div>
+                </div>
+
+                <!-- Potassium (K) -->
+                <div class="npk-card card-k">
+                  <div class="npk-top">
+                    <span class="nutrient-symbol symbol-k">K</span>
+                    <span class="nutrient-title">Potassium</span>
+                    <input type="number" id="input-potassium" class="npk-num" min="8" max="35" step="0.5" value="20" required>
+                  </div>
+                  <input type="range" id="slider-potassium" class="range-slider slider-k" min="8" max="35" step="0.5" value="20">
+                  <div class="npk-desc">Stalk Rigidity & Water</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Farm Economics & Land Accordion -->
+            <div class="accordion-box">
+              <button type="button" id="toggle-economics" class="accordion-header-btn" aria-expanded="false">
+                <div class="accordion-left">
+                  <span class="accordion-icon">💰</span>
+                  <div>
+                    <span class="accordion-text">Farm Area & Financial Revenue Projection</span>
+                    <span class="accordion-subtext">Compute harvest volume and farm turnover</span>
+                  </div>
+                </div>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div id="economics-content" class="accordion-body">
+                <div class="econ-grid">
+                  <div class="econ-item">
+                    <label for="input-farm-acres" class="econ-label">Cultivated Land Size (Acres)</label>
+                    <input type="number" id="input-farm-acres" class="econ-input" min="0.1" max="10000" step="0.5" value="5.0">
+                  </div>
+                  <div class="econ-item">
+                    <label for="input-market-price" class="econ-label">Market Price / Quintal (<span class="currency-label">$</span>)</label>
+                    <input type="number" id="input-market-price" class="econ-input" min="50" max="50000" step="50" value="2400">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="btn-predict" class="btn-predict-glow">
+              <div class="btn-predict-content">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-main-text">Execute AI Model Inference</span>
+              </div>
+              <div class="spinner hidden" id="predict-spinner"></div>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Interactive Results & Living Biome Stalk -->
+        <div class="results-column">
+          
+          <!-- Master Live Prediction Hero Card -->
+          <div class="glass-card result-hero-card">
+            <div class="hero-card-glow"></div>
+            
+            <div class="hero-top-bar">
+              <div class="model-badge-wrap">
+                <span class="dot-online"></span>
+                <span id="model-tag" class="model-tag-text">Voting Ensemble AI Model</span>
+              </div>
+              <span id="yield-tier-badge" class="tier-pill badge-peak">Exceptional (Peak Yield)</span>
+            </div>
+
+            <!-- Center Visual Block: Crop Animation + Numbers + Radial HUD -->
+            <div class="yield-visual-showcase">
+              
+              <!-- 1. Dynamic SVG Living Crop Biome Visualizer -->
+              <div class="crop-biome-container" title="Interactive Crop Growth Visualizer: Height and foliage respond to predicted yield!">
+                <svg id="living-crop-svg" class="crop-svg" viewBox="0 0 120 180">
+                  <!-- Ground / Soil Horizon Layer -->
+                  <defs>
+                    <linearGradient id="soil-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#2d2218"/>
+                      <stop offset="40%" stop-color="#1f1811"/>
+                      <stop offset="100%" stop-color="#0a0805"/>
+                    </linearGradient>
+                    <linearGradient id="stalk-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#10b981"/>
+                      <stop offset="50%" stop-color="#34d399"/>
+                      <stop offset="100%" stop-color="#059669"/>
+                    </linearGradient>
+                    <linearGradient id="wheat-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fef08a"/>
+                      <stop offset="40%" stop-color="#facc15"/>
+                      <stop offset="100%" stop-color="#ca8a04"/>
+                    </linearGradient>
+                    <filter id="glow-gold" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                    </filter>
+                  </defs>
+
+                  <!-- Ground Layer -->
+                  <path d="M 0 155 Q 60 152 120 155 L 120 180 L 0 180 Z" fill="url(#soil-gradient)"/>
+                  
+                  <!-- Roots in Soil with animated pulse -->
+                  <g id="crop-roots" class="root-group">
+                    <path d="M 60 155 Q 52 165 40 174" stroke="#4a3728" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M 60 155 Q 64 167 78 175" stroke="#4a3728" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M 60 155 L 60 178" stroke="#3d2c1f" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <circle cx="60" cy="165" r="2" fill="#10b981" class="pulse-nutrient"/>
+                    <circle cx="50" cy="170" r="1.5" fill="#34d399" class="pulse-nutrient delay-1"/>
+                    <circle cx="70" cy="170" r="1.5" fill="#facc15" class="pulse-nutrient delay-2"/>
+                  </g>
+
+                  <!-- Plant Stalk (Height transforms dynamically) -->
+                  <g id="plant-transform-group" class="plant-stalk-group">
+                    <!-- Main Stalk -->
+                    <path id="crop-stalk" d="M 60 155 Q 58 100 60 45" stroke="url(#stalk-gradient)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+
+                    <!-- Lower Foliage Leaves -->
+                    <path id="leaf-left-1" class="swaying-leaf-left" d="M 59 135 C 40 130 25 118 15 125 C 28 138 48 142 59 138 Z" fill="#10b981"/>
+                    <path id="leaf-right-1" class="swaying-leaf-right" d="M 61 125 C 80 120 95 108 105 115 C 92 128 72 132 61 128 Z" fill="#059669"/>
+
+                    <!-- Middle Foliage Leaves -->
+                    <path id="leaf-left-2" class="swaying-leaf-left delay-1" d="M 59 95 C 42 88 30 75 22 80 C 34 95 48 98 59 96 Z" fill="#34d399"/>
+                    <path id="leaf-right-2" class="swaying-leaf-right delay-2" d="M 61 82 C 78 75 90 62 98 68 C 86 82 72 85 61 83 Z" fill="#10b981"/>
+
+                    <!-- Ear of Wheat / Corn Bloom (Glows & expands with high yield) -->
+                    <g id="crop-bloom" class="bloom-ear" filter="url(#glow-gold)">
+                      <ellipse cx="60" cy="38" rx="7" ry="16" fill="url(#wheat-gold)"/>
+                      <!-- Grain Seeds -->
+                      <circle cx="58" cy="30" r="2.2" fill="#fef08a"/>
+                      <circle cx="62" cy="34" r="2.2" fill="#fef08a"/>
+                      <circle cx="58" cy="38" r="2.2" fill="#fef08a"/>
+                      <circle cx="62" cy="42" r="2.2" fill="#fef08a"/>
+                      <!-- Awns / Whiskers -->
+                      <line x1="60" y1="22" x2="55" y2="10" stroke="#facc15" stroke-width="1.2"/>
+                      <line x1="60" y1="22" x2="60" y2="8" stroke="#fef08a" stroke-width="1.2"/>
+                      <line x1="60" y1="22" x2="65" y2="10" stroke="#facc15" stroke-width="1.2"/>
+                    </g>
+                  </g>
+                </svg>
+                <div class="crop-status-label" id="crop-vitality-label">🌾 High Bio-Productivity</div>
+              </div>
+
+              <!-- 2. Yield Value Display -->
+              <div class="yield-number-display">
+                <span class="yield-caption">Estimated Field Yield</span>
+                <div class="yield-digit-row">
+                  <span id="predicted-yield-value" class="yield-huge-num">11.8</span>
+                  <div class="yield-unit-badge">
+                    <span class="unit-primary">Q / acre</span>
+                    <span class="unit-secondary">Quintals / Acre</span>
+                  </div>
+                </div>
+                <div id="confidence-range-display" class="confidence-range-pill">
+                  <span class="lock-icon">🎯</span> Confidence: 11.2 – 12.4 Q/acre (±0.63)
+                </div>
+              </div>
+
+              <!-- 3. Circular Capacitive Gauge HUD -->
+              <div class="gauge-hud-wrapper">
+                <div class="gauge-svg-container">
+                  <svg class="gauge-svg" viewBox="0 0 160 90">
+                    <path class="gauge-track" d="M 15 80 A 65 65 0 0 1 145 80" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="13" stroke-linecap="round"/>
+                    <path id="gauge-fill" class="gauge-arc" d="M 15 80 A 65 65 0 0 1 145 80" fill="none" stroke="url(#gauge-rainbow)" stroke-width="13" stroke-linecap="round" stroke-dasharray="204.2" stroke-dashoffset="24"/>
+                    <defs>
+                      <linearGradient id="gauge-rainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ef4444"/>
+                        <stop offset="30%" stop-color="#f59e0b"/>
+                        <stop offset="65%" stop-color="#10b981"/>
+                        <stop offset="100%" stop-color="#00f59b"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="gauge-hub-text">
+                    <span id="gauge-percent" class="gauge-main-pct">92%</span>
+                    <span class="gauge-sub-pct">Capacity Index</span>
+                  </div>
+                </div>
+                <div class="gauge-benchmarks">
+                  <span>0 Q</span>
+                  <span class="bench-avg">Avg: 9.0</span>
+                  <span>14 Q</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Financial & Harvest Output Strip -->
+            <div class="harvest-financial-strip">
+              <div class="strip-cell">
+                <div class="cell-label-row">
+                  <span class="cell-icon">📦</span>
+                  <span class="cell-title">Total Projected Harvest</span>
+                </div>
+                <div id="total-harvest-value" class="cell-primary-num">59.0 Quintals</div>
+                <div id="acres-sub" class="cell-sub">across 5.0 acres of cultivated land</div>
+              </div>
+
+              <div class="strip-separator"></div>
+
+              <div class="strip-cell">
+                <div class="cell-label-row">
+                  <span class="cell-icon">💵</span>
+                  <span class="cell-title">Gross Farm Revenue</span>
+                </div>
+                <div id="total-revenue-value" class="cell-primary-num gold-text">$141,600</div>
+                <div id="price-sub" class="cell-sub">estimated at $2,400 per Quintal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Influence Lift/Drag Waterfall -->
+          <div class="glass-card contributions-card">
+            <div class="card-header-compact">
+              <div class="card-title-mini">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Environmental Predictive Drivers</span>
+              </div>
+              <span class="card-caption">Marginal yield impact against regional baseline</span>
+            </div>
+            <div id="contributions-list" class="contributions-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- AI Agronomist Actionable Prescription Feed -->
+          <div class="glass-card advisory-card">
+            <div class="card-header-compact">
+              <div class="card-title-mini">
+                <span class="advisory-icon-sparkle">✨</span>
+                <span>AI Agronomist Precision Advisory</span>
+              </div>
+              <span class="card-caption">Autonomous agronomic interventions tailored to current telemetry</span>
+            </div>
+            <div id="advisory-list" class="advisory-feed">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Export / Print Toolbar -->
+          <div class="action-toolbar">
+            <button id="btn-print-report" class="btn-action-tool" title="Generate printable agronomy report">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Print / Save Field Report
+            </button>
+            <button id="btn-copy-summary" class="btn-action-tool" title="Copy prediction telemetry to clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANALYTICS & EDA TAB VIEW ==================== -->
+    <section id="tab-analytics" class="tab-pane">
+      <div class="analytics-hero">
+        <div class="analytics-badge">
+          <span class="badge-dot"></span>
+          <span>Machine Learning Validation & Telemetry</span>
+        </div>
+        <h2 class="analytics-title">Algorithmic Benchmarking & Exploratory Data Analysis</h2>
+        <p class="analytics-subtitle">Cross-validating 7 state-of-the-art regressors with 5-Fold Cross-Validation, feature importance attribution, and empirical variable distributions.</p>
+      </div>
+
+      <!-- KPI Metrics Cards Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card glass-card">
+          <div class="kpi-icon-wrap">🏆</div>
+          <span class="kpi-title">Winning Model</span>
+          <span class="kpi-val highlight" id="kpi-best-model">Voting Ensemble</span>
+          <span class="kpi-desc">GBR (120) + RF (120) + Ridge (1.5)</span>
+        </div>
+
+        <div class="kpi-card glass-card">
+          <div class="kpi-icon-wrap">🎯</div>
+          <span class="kpi-title">Test R² Score</span>
+          <span class="kpi-val" id="kpi-r2">0.9164</span>
+          <span class="kpi-desc">91.64% Yield variance captured</span>
+        </div>
+
+        <div class="kpi-card glass-card">
+          <div class="kpi-icon-wrap">📉</div>
+          <span class="kpi-title">Root Mean Squared Error</span>
+          <span class="kpi-val" id="kpi-rmse">0.6257</span>
+          <span class="kpi-desc">Low residual error (Q / acre)</span>
+        </div>
+
+        <div class="kpi-card glass-card">
+          <div class="kpi-icon-wrap">📏</div>
+          <span class="kpi-title">Mean Absolute Error</span>
+          <span class="kpi-val" id="kpi-mae">0.4986</span>
+          <span class="kpi-desc">MAE in Quintals / acre</span>
+        </div>
+
+        <div class="kpi-card glass-card">
+          <div class="kpi-icon-wrap">🔄</div>
+          <span class="kpi-title">5-Fold Cross-Validation</span>
+          <span class="kpi-val" id="kpi-cv">0.8712</span>
+          <span class="kpi-desc">Mean CV R² across all 5 folds</span>
+        </div>
+      </div>
+
+      <!-- Model Comparison Benchmarking Table -->
+      <div class="glass-card table-card">
+        <div class="table-header-group">
+          <div>
+            <h3 class="section-title">Comparative Regressor Benchmarking Matrix</h3>
+            <p class="section-subtitle">Comparing 7 machine learning architectures under identical 80/20 train/test splits and 5-fold cross-validation.</p>
+          </div>
+          <span class="metric-note">Evaluated on N=99 records</span>
+        </div>
+        <div class="table-responsive">
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th>Model Architecture</th>
+                <th>Test R² Score</th>
+                <th>RMSE (Q/acre)</th>
+                <th>MAE (Q/acre)</th>
+                <th>MAPE (%)</th>
+                <th>5-Fold CV Mean R²</th>
+                <th>Generalization Stability</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-table-body">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- High-Resolution Visual Analytics Grid -->
+      <div class="charts-grid">
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">AI Feature Importance Matrix</h3>
+            <span class="chart-tag">Ensemble Attribution</span>
+          </div>
+          <p class="chart-desc">Temperature (49.4%) and Rainfall (31.3%) constitute over 80% of total predictive power.</p>
+          <div class="chart-img-frame">
+            <img src="/static/img/feature_importance.png" alt="Feature Importance Matrix" class="responsive-chart">
+          </div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Model R² Performance Benchmark</h3>
+            <span class="chart-tag">Generalization Comparison</span>
+          </div>
+          <p class="chart-desc">Ensemble voting overcomes individual tree variance, achieving 0.916 Test R².</p>
+          <div class="chart-img-frame">
+            <img src="/static/img/model_comparison.png" alt="Model Comparison Chart" class="responsive-chart">
+          </div>
+        </div>
+
+        <div class="glass-card chart-card full-width-chart">
+          <div class="chart-header">
+            <h3 class="chart-title">Predicted vs Actual Crop Yield Scatter Plot</h3>
+            <span class="chart-tag">Residual Regression Fit</span>
+          </div>
+          <p class="chart-desc">Test split predictions demonstrate high linearity clustered tightly around the optimal 45° reference line.</p>
+          <div class="chart-img-frame">
+            <img src="/static/img/actual_vs_predicted.png" alt="Actual vs Predicted Regression Chart" class="responsive-chart">
+          </div>
+        </div>
+      </div>
+
+      <!-- Dataset Statistics Matrix -->
+      <div class="glass-card table-card">
+        <div class="table-header-group">
+          <div>
+            <h3 class="section-title">Cleaned Empirical Telemetry Summary Statistics (N=99)</h3>
+            <p class="section-subtitle">Full parametric quartile breakdown and Pearson correlation coefficients with final crop yield.</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th>Telemetry Attribute</th>
+                <th>Min</th>
+                <th>25th Pct (Q1)</th>
+                <th>Median (50%)</th>
+                <th>Mean (Avg)</th>
+                <th>75th Pct (Q3)</th>
+                <th>Max</th>
+                <th>Correlation with Yield</th>
+              </tr>
+            </thead>
+            <tbody id="dataset-stats-body">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo">AgriYield AI</span>
+        <span class="footer-dot">•</span>
+        <span>Precision Bio-Agricultural Machine Learning Platform</span>
+      </div>
+      <p class="footer-sub">Engineered with Scikit-Learn, FastAPI, and Advanced Ensemble Intelligence for Agricultural Sustainability</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

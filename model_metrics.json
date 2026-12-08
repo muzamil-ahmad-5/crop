@@ -1,0 +1,146 @@
+{
+  "best_model": "Voting Ensemble",
+  "best_metrics": {
+    "r2": 0.9164,
+    "rmse": 0.6257,
+    "mae": 0.4986,
+    "mape": 5.98,
+    "cv_r2_mean": 0.8712,
+    "cv_r2_std": 0.064
+  },
+  "all_models": {
+    "Gradient Boosting": {
+      "r2": 0.9112,
+      "rmse": 0.6448,
+      "mae": 0.5116,
+      "mape": 6.18,
+      "cv_r2_mean": 0.8692,
+      "cv_r2_std": 0.0631
+    },
+    "Random Forest": {
+      "r2": 0.8934,
+      "rmse": 0.7064,
+      "mae": 0.5667,
+      "mape": 6.78,
+      "cv_r2_mean": 0.8421,
+      "cv_r2_std": 0.0714
+    },
+    "Extra Trees": {
+      "r2": 0.893,
+      "rmse": 0.7078,
+      "mae": 0.5754,
+      "mape": 6.95,
+      "cv_r2_mean": 0.8498,
+      "cv_r2_std": 0.0658
+    },
+    "Voting Ensemble": {
+      "r2": 0.9164,
+      "rmse": 0.6257,
+      "mae": 0.4986,
+      "mape": 5.98,
+      "cv_r2_mean": 0.8712,
+      "cv_r2_std": 0.064
+    },
+    "Ridge Regression": {
+      "r2": 0.9048,
+      "rmse": 0.6675,
+      "mae": 0.521,
+      "mape": 6.01,
+      "cv_r2_mean": 0.8571,
+      "cv_r2_std": 0.0646
+    },
+    "Linear Regression": {
+      "r2": 0.906,
+      "rmse": 0.6632,
+      "mae": 0.5124,
+      "mape": 5.88,
+      "cv_r2_mean": 0.8568,
+      "cv_r2_std": 0.0653
+    },
+    "Support Vector Regressor": {
+      "r2": 0.8756,
+      "rmse": 0.7631,
+      "mae": 0.5193,
+      "mape": 6.32,
+      "cv_r2_mean": 0.8428,
+      "cv_r2_std": 0.0804
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "temperature_c",
+      "label": "Temperature (\u00b0C)",
+      "importance": 49.44
+    },
+    {
+      "feature": "rainfall_mm",
+      "label": "Rain Fall (mm)",
+      "importance": 31.26
+    },
+    {
+      "feature": "potassium_k",
+      "label": "Potassium (K)",
+      "importance": 9.05
+    },
+    {
+      "feature": "nitrogen_n",
+      "label": "Nitrogen (N)",
+      "importance": 3.9
+    },
+    {
+      "feature": "fertilizer_kg",
+      "label": "Fertilizer (kg/acre)",
+      "importance": 3.69
+    },
+    {
+      "feature": "phosphorus_p",
+      "label": "Phosphorus (P)",
+      "importance": 2.66
+    }
+  ],
+  "test_actuals": [
+    11.0,
+    11.0,
+    6.5,
+    11.0,
+    7.0,
+    9.0,
+    11.0,
+    11.0,
+    12.0,
+    12.0,
+    6.0,
+    12.0,
+    8.0,
+    6.0,
+    11.0,
+    11.0,
+    7.0,
+    11.0,
+    11.0,
+    7.0
+  ],
+  "test_predictions": [
+    11.02,
+    10.49,
+    7.2,
+    10.36,
+    7.87,
+    10.55,
+    10.68,
+    10.7,
+    11.75,
+    11.66,
+    6.89,
+    11.66,
+    8.2,
+    5.83,
+    11.08,
+    11.08,
+    7.56,
+    10.5,
+    10.51,
+    8.16
+  ],
+  "dataset_sample_count": 99
+}
