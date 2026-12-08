@@ -6,8 +6,8 @@ and agronomic intelligence recommendations.
 
 import os
 import json
+import warnings
 import joblib
-import pandas as pd
 import numpy as np
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, Field
@@ -32,10 +32,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Load Model and Metadata
-MODEL_PATH = "models/crop_yield_ai_model.joblib"
-METRICS_PATH = "models/model_metrics.json"
-DATASET_STATS_PATH = "data/dataset_stats.json"
+# Load Model and Metadata (resolve relative to this file for serverless compatibility)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "models", "crop_yield_ai_model.joblib")
+METRICS_PATH = os.path.join(BASE_DIR, "models", "model_metrics.json")
+DATASET_STATS_PATH = os.path.join(BASE_DIR, "data", "dataset_stats.json")
+STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 model_artifact = None
 model_metrics = None
@@ -279,19 +281,19 @@ def predict_yield(req: PredictionRequest):
         raise HTTPException(status_code=500, detail="AI Model not loaded into server.")
         
     pipeline = model_artifact['pipeline']
-    features = ['rainfall_mm', 'fertilizer_kg', 'temperature_c', 'nitrogen_n', 'phosphorus_p', 'potassium_k']
-    
-    input_data = pd.DataFrame([{
-        'rainfall_mm': req.rainfall_mm,
-        'fertilizer_kg': req.fertilizer_kg,
-        'temperature_c': req.temperature_c,
-        'nitrogen_n': req.nitrogen_n,
-        'phosphorus_p': req.phosphorus_p,
-        'potassium_k': req.potassium_k
-    }])
-    
+    input_data = np.array([[
+        req.rainfall_mm,
+        req.fertilizer_kg,
+        req.temperature_c,
+        req.nitrogen_n,
+        req.phosphorus_p,
+        req.potassium_k
+    ]], dtype=float)
+
     try:
-        raw_pred = float(pipeline.predict(input_data)[0])
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message="X does not have valid feature names")
+            raw_pred = float(pipeline.predict(input_data)[0])
         # Clip to realistic bounds
         predicted_yield = round(max(3.0, min(16.0, raw_pred)), 2)
     except Exception as e:
@@ -334,11 +336,11 @@ def predict_yield(req: PredictionRequest):
     )
 
 # Mount static files for frontend dashboard
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 @app.get("/")
 def serve_index():
-    index_path = os.path.join("static", "index.html")
+    index_path = os.path.join(STATIC_DIR, "index.html")
     if os.path.exists(index_path):
         return FileResponse(index_path)
     return {"message": "Frontend index.html under construction"}
